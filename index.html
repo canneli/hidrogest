@@ -8,6 +8,24 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- Configuração do Tailwind (AGORA NA TAG SCRIPT CORRETA) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hidro: {
+                            dark: '#0f2a4a',   /* Azul Escuro Marinho */
+                            medium: '#005b9f', /* Azul Médio */
+                            cyan: '#52b6e5',   /* Azul Claro / Ciano */
+                            light: '#e0f2fe'   /* Fundo muito claro */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <!-- Google Fonts (Montserrat e Open Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,22 +50,6 @@
         .font-logo {
             /* Fallback para visualização web, mas documentado como Jazmin Bold */
             font-family: 'Jazmin', 'Times New Roman', serif;
-        }
-        
-        /* Configuração do Tailwind */
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        hidro: {
-                            dark: '#0f2a4a',   /* Azul Escuro Marinho */
-                            medium: '#005b9f', /* Azul Médio */
-                            cyan: '#52b6e5',   /* Azul Claro / Ciano */
-                            light: '#e0f2fe'   /* Fundo muito claro */
-                        }
-                    }
-                }
-            }
         }
         
         /* Fundo quadriculado para simular transparência (PNG) */
@@ -191,7 +193,7 @@
                 img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
             };
 
-            // Função para copiar texto para a área de transferência
+            // Função para copiar texto para a área de clipboard
             const copyToClipboard = (text) => {
                 navigator.clipboard.writeText(text);
                 alert("Frase copiada com sucesso!");
