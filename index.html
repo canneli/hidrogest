@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidrogest - Manual da Marca Visual & Assets</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Montserrat e Open Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #f3f4f6; /* text-gray-100 */
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-logo {
+            /* Fallback para visualização web, mas documentado como Jazmin Bold */
+            font-family: 'Jazmin', 'Times New Roman', serif;
+        }
+        
+        /* Configuração do Tailwind */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hidro: {
+                            dark: '#0f2a4a',   /* Azul Escuro Marinho */
+                            medium: '#005b9f', /* Azul Médio */
+                            cyan: '#52b6e5',   /* Azul Claro / Ciano */
+                            light: '#e0f2fe'   /* Fundo muito claro */
+                        }
+                    }
+                }
+            }
+        }
+        
+        /* Fundo quadriculado para simular transparência (PNG) */
+        .checkerboard-bg {
+            background-image: 
+                repeating-linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151), 
+                repeating-linear-gradient(45deg, #374151 25%, #1f2937 25%, #1f2937 75%, #374151 75%, #374151);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Paleta de cores base para os assets
+        const C = {
+            dark: '#0F2A4A',
+            medium: '#005B9F',
+            cyan: '#52B6E5',
+            white: '#FFFFFF'
+        };
+
+        // Dados paramétricos para gerar 60 assets dinamicamente
+        const assetData = [
+            // --- GRUPO 1: Twirls Canto Inferior Esquerdo (Bottom Left - cx=0, cy=1080) ---
+            { id: 't-bl-1', title: 'Twirl Fino (Ciano)', type: 'ripple', cx: 0, cy: 1080, color: C.cyan, stroke: 6, radii: [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] },
+            { id: 't-bl-2', title: 'Twirl Médio (Ciano)', type: 'ripple', cx: 0, cy: 1080, color: C.cyan, stroke: 16, radii: [150, 300, 450, 600, 750, 900] },
+            { id: 't-bl-3', title: 'Twirl Grosso (Ciano)', type: 'ripple', cx: 0, cy: 1080, color: C.cyan, stroke: 35, radii: [200, 450, 700, 950] },
+            { id: 't-bl-4', title: 'Twirl Misto Fino (Ciano/Branco)', type: 'ripple', cx: 0, cy: 1080, color: [C.cyan, C.white], stroke: 8, radii: [150, 250, 350, 450, 550, 650, 750, 850, 950] },
+            { id: 't-bl-5', title: 'Twirl Misto Grosso (Ciano/Branco)', type: 'ripple', cx: 0, cy: 1080, color: [C.cyan, C.white], stroke: [30, 10], radii: [200, 350, 500, 650, 800, 950] },
+            { id: 't-bl-6', title: 'Twirl Espaçado (Branco)', type: 'ripple', cx: 0, cy: 1080, color: C.white, stroke: 12, radii: [300, 600, 900, 1200] },
+            
+            // --- GRUPO 2: Twirls Canto Superior Direito (Top Right - cx=1080, cy=0) ---
+            { id: 't-tr-1', title: 'Twirl Fino (Branco)', type: 'ripple', cx: 1080, cy: 0, color: C.white, stroke: 6, radii: [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] },
+            { id: 't-tr-2', title: 'Twirl Médio (Azul Escuro)', type: 'ripple', cx: 1080, cy: 0, color: C.dark, stroke: 16, radii: [150, 300, 450, 600, 750, 900] },
+            { id: 't-tr-3', title: 'Twirl Grosso (Azul Médio)', type: 'ripple', cx: 1080, cy: 0, color: C.medium, stroke: 35, radii: [200, 450, 700, 950] },
+            { id: 't-tr-4', title: 'Twirl Misto Fino (Escuro/Ciano)', type: 'ripple', cx: 1080, cy: 0, color: [C.dark, C.cyan], stroke: 8, radii: [150, 250, 350, 450, 550, 650, 750, 850, 950] },
+            { id: 't-tr-5', title: 'Twirl Dinâmico (Ciano/Branco)', type: 'ripple', cx: 1080, cy: 0, color: [C.cyan, C.white], stroke: [15, 30, 5], radii: [200, 350, 450, 600, 800, 950] },
+            { id: 't-tr-6', title: 'Twirl Espaçado (Ciano)', type: 'ripple', cx: 1080, cy: 0, color: C.cyan, stroke: 12, radii: [300, 600, 900, 1200] },
+
+            // --- GRUPO 3: Curvas Sólidas Inferiores ---
+            { id: 'c-b-1', title: 'Curva Sólida Simples (Azul Escuro)', type: 'swoosh', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z'], fills: [C.dark] },
+            { id: 'c-b-2', title: 'Curva Sólida Simples (Ciano)', type: 'swoosh', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z'], fills: [C.cyan] },
+            { id: 'c-b-3', title: 'Curva Sólida Dupla (Escuro + Ciano)', type: 'swoosh', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z', 'M -100 1080 Q 400 950 1080 150 L 1080 350 Q 540 950 100 1080 Z'], fills: [C.cyan, C.dark] },
+            { id: 'c-b-4', title: 'Curva Invertida Baixa (Escuro)', type: 'swoosh', d: ['M 980 1080 Q 540 950 0 350 L 0 1080 Z'], fills: [C.dark] },
+            { id: 'c-b-5', title: 'Curva Invertida Dupla (Branco/Ciano)', type: 'swoosh', d: ['M 980 1080 Q 540 950 0 350 L 0 1080 Z', 'M 1180 1080 Q 680 950 0 150 L 0 350 Q 540 950 980 1080 Z'], fills: [C.cyan, C.white] },
+            { id: 'c-b-6', title: 'Curva Sólida Onda (Azul Médio)', type: 'swoosh', d: ['M 0 1080 L 0 800 Q 270 700 540 850 T 1080 700 L 1080 1080 Z'], fills: [C.medium] },
+
+            // --- GRUPO 4: Curvas Sólidas Superiores ---
+            { id: 'c-t-1', title: 'Curva Superior Simples (Azul Escuro)', type: 'swoosh', d: ['M 100 0 Q 540 130 1080 730 L 1080 0 Z'], fills: [C.dark] },
+            { id: 'c-t-2', title: 'Curva Superior Simples (Ciano)', type: 'swoosh', d: ['M 100 0 Q 540 130 1080 730 L 1080 0 Z'], fills: [C.cyan] },
+            { id: 'c-t-3', title: 'Curva Superior Dupla (Escuro + Ciano)', type: 'swoosh', d: ['M 100 0 Q 540 130 1080 730 L 1080 0 Z', 'M -100 0 Q 400 130 1080 930 L 1080 730 Q 540 130 100 0 Z'], fills: [C.cyan, C.dark] },
+            { id: 'c-t-4', title: 'Curva Sup Invertida (Branco)', type: 'swoosh', d: ['M 980 0 Q 540 130 0 730 L 0 0 Z'], fills: [C.white] },
+            { id: 'c-t-5', title: 'Curva Sup Invertida Dupla', type: 'swoosh', d: ['M 980 0 Q 540 130 0 730 L 0 0 Z', 'M 1180 0 Q 680 130 0 930 L 0 730 Q 540 130 980 0 Z'], fills: [C.cyan, C.dark] },
+            { id: 'c-t-6', title: 'Curva Sup Onda (Azul Médio)', type: 'swoosh', d: ['M 0 0 L 0 280 Q 270 380 540 230 T 1080 380 L 1080 0 Z'], fills: [C.medium] },
+
+            // --- GRUPO 5: Mistos Clássicos ---
+            { id: 'm-1', title: 'Misto Esq Baixo (Ciano + Linhas Brancas)', type: 'mixed', d: ['M 980 1080 Q 540 950 0 350 L 0 1080 Z'], fills: [C.cyan], cx: 0, cy: 1080, color: C.white, stroke: 6, radii: [100, 200, 300, 400, 500, 600, 700] },
+            { id: 'm-2', title: 'Misto Dir Baixo (Escuro + Linhas Ciano)', type: 'mixed', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z'], fills: [C.dark], cx: 1080, cy: 1080, color: C.cyan, stroke: 10, radii: [150, 300, 450, 600, 750] },
+            { id: 'm-3', title: 'Misto Dir Topo (Ciano + Linhas Brancas)', type: 'mixed', d: ['M 100 0 Q 540 130 1080 730 L 1080 0 Z'], fills: [C.cyan], cx: 1080, cy: 0, color: C.white, stroke: 8, radii: [200, 400, 600, 800] },
+            { id: 'm-4', title: 'Misto Dinâmico Dir Baixo', type: 'mixed', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z', 'M -100 1080 Q 400 950 1080 150 L 1080 350 Q 540 950 100 1080 Z'], fills: [C.cyan, C.dark], cx: 1080, cy: 1080, color: C.white, stroke: 4, radii: [100, 150, 200, 250, 300] },
+            { id: 'm-5', title: 'Twirls Duplos (Opostos)', type: 'ripple-double', cx1: 0, cy1: 1080, cx2: 1080, cy2: 0, color1: C.cyan, color2: C.white, stroke: 15, radii: [250, 500, 750] },
+            { id: 'm-6', title: 'Centro Radial (Foco)', type: 'ripple', cx: 540, cy: 540, color: [C.cyan, C.white], stroke: 4, radii: [200, 300, 400, 500, 600, 700] },
+
+            // --- GRUPO 6: Twirls Canto Superior Esquerdo (Top Left - cx=0, cy=0) ---
+            { id: 't-tl-1', title: 'Twirl Fino (Ciano)', type: 'ripple', cx: 0, cy: 0, color: C.cyan, stroke: 6, radii: [100, 200, 300, 400, 500, 600, 700, 800, 900] },
+            { id: 't-tl-2', title: 'Twirl Médio (Branco)', type: 'ripple', cx: 0, cy: 0, color: C.white, stroke: 16, radii: [150, 300, 450, 600, 750] },
+            { id: 't-tl-3', title: 'Twirl Grosso (Azul Escuro)', type: 'ripple', cx: 0, cy: 0, color: C.dark, stroke: 35, radii: [200, 450, 700] },
+            { id: 't-tl-4', title: 'Twirl Misto (Azul Médio/Branco)', type: 'ripple', cx: 0, cy: 0, color: [C.medium, C.white], stroke: 8, radii: [150, 250, 350, 450, 550, 650, 750, 850] },
+            { id: 't-tl-5', title: 'Twirl Espaçado Grosso', type: 'ripple', cx: 0, cy: 0, color: C.cyan, stroke: [30, 5], radii: [200, 300, 500, 600, 800, 900] },
+            { id: 't-tl-6', title: 'Twirl Elegante (Branco)', type: 'ripple', cx: 0, cy: 0, color: C.white, stroke: 2, radii: [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600] },
+
+            // --- GRUPO 7: Twirls Canto Inferior Direito (Bottom Right - cx=1080, cy=1080) ---
+            { id: 't-br-1', title: 'Twirl Fino (Azul Escuro)', type: 'ripple', cx: 1080, cy: 1080, color: C.dark, stroke: 6, radii: [100, 200, 300, 400, 500, 600, 700, 800, 900] },
+            { id: 't-br-2', title: 'Twirl Médio (Branco)', type: 'ripple', cx: 1080, cy: 1080, color: C.white, stroke: 16, radii: [150, 300, 450, 600, 750] },
+            { id: 't-br-3', title: 'Twirl Grosso (Ciano)', type: 'ripple', cx: 1080, cy: 1080, color: C.cyan, stroke: 35, radii: [200, 450, 700] },
+            { id: 't-br-4', title: 'Twirl Misto (Azul/Ciano)', type: 'ripple', cx: 1080, cy: 1080, color: [C.dark, C.cyan], stroke: 8, radii: [150, 250, 350, 450, 550, 650, 750, 850] },
+            { id: 't-br-5', title: 'Twirl Espaçado Fino', type: 'ripple', cx: 1080, cy: 1080, color: C.cyan, stroke: 4, radii: [150, 450, 750, 1050] },
+            { id: 't-br-6', title: 'Twirl Elegante (Ciano)', type: 'ripple', cx: 1080, cy: 1080, color: C.cyan, stroke: 2, radii: [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600] },
+
+            // --- GRUPO 8: Ondas Verticais e Diagonais ---
+            { id: 'w-d-1', title: 'Onda Diagonal Esquerda', type: 'swoosh', d: ['M 0 0 L 300 0 Q 500 540 300 1080 L 0 1080 Z'], fills: [C.dark] },
+            { id: 'w-d-2', title: 'Onda Diagonal Esquerda (Ciano)', type: 'swoosh', d: ['M 0 0 L 300 0 Q 500 540 300 1080 L 0 1080 Z'], fills: [C.cyan] },
+            { id: 'w-d-3', title: 'Onda Diagonal Direita', type: 'swoosh', d: ['M 1080 0 L 780 0 Q 580 540 780 1080 L 1080 1080 Z'], fills: [C.medium] },
+            { id: 'w-d-4', title: 'Curva de Base Alta', type: 'swoosh', d: ['M 0 1080 L 0 600 Q 540 800 1080 600 L 1080 1080 Z'], fills: [C.dark] },
+            { id: 'w-d-5', title: 'Curva de Topo Baixa', type: 'swoosh', d: ['M 0 0 L 0 480 Q 540 280 1080 480 L 1080 0 Z'], fills: [C.cyan] },
+            { id: 'w-d-6', title: 'Barra Curva Inferior Dupla', type: 'swoosh', d: ['M 0 1080 L 0 800 Q 540 950 1080 800 L 1080 1080 Z', 'M 0 1080 L 0 850 Q 540 1000 1080 850 L 1080 1080 Z'], fills: [C.cyan, C.dark] },
+
+            // --- GRUPO 9: Frames e Máscaras (Overlay) ---
+            { id: 'f-1', title: 'Frame Cantos Curvos', type: 'swoosh', d: ['M 0 0 L 1080 0 L 1080 1080 L 0 1080 Z M 50 50 L 50 1030 Q 50 1030 50 1030 L 1030 1030 L 1030 50 Z'], fills: [C.dark] },
+            { id: 'f-2', title: 'Faixa Sólida Central', type: 'swoosh', d: ['M 0 400 L 1080 400 L 1080 680 L 0 680 Z'], fills: [C.cyan] },
+            { id: 'f-3', title: 'Faixa Inclinada Sólida', type: 'swoosh', d: ['M -200 400 L 1280 100 L 1280 300 L -200 600 Z'], fills: [C.dark] },
+            { id: 'f-4', title: 'Máscara Circular Inferior', type: 'swoosh', d: ['M 0 1080 L 0 540 A 540 540 0 0 0 1080 540 L 1080 1080 Z'], fills: [C.cyan] },
+            { id: 'f-5', title: 'Máscara Circular Superior', type: 'swoosh', d: ['M 0 0 L 0 540 A 540 540 0 0 1 1080 540 L 1080 0 Z'], fills: [C.dark] },
+            { id: 'f-6', title: 'Bloco de Texto Lateral', type: 'swoosh', d: ['M 0 0 L 400 0 L 300 1080 L 0 1080 Z'], fills: [C.medium] },
+
+            // --- GRUPO 10: Mistos Complexos ---
+            { id: 'mc-1', title: 'Twirl Centro-Direita (Ciano)', type: 'ripple', cx: 1080, cy: 540, color: C.cyan, stroke: 8, radii: [100, 200, 300, 400, 500, 600, 700, 800] },
+            { id: 'mc-2', title: 'Twirl Centro-Esquerda (Escuro)', type: 'ripple', cx: 0, cy: 540, color: C.dark, stroke: 8, radii: [100, 200, 300, 400, 500, 600, 700, 800] },
+            { id: 'mc-3', title: 'Dupla Onda Diagonal', type: 'swoosh', d: ['M -200 600 L 1280 300 L 1280 500 L -200 800 Z', 'M -200 700 L 1280 400 L 1280 450 L -200 750 Z'], fills: [C.cyan, C.white] },
+            { id: 'mc-4', title: 'Swoosh Top + Twirl Bottom', type: 'mixed', d: ['M 100 0 Q 540 130 1080 730 L 1080 0 Z'], fills: [C.dark], cx: 0, cy: 1080, color: C.cyan, stroke: 6, radii: [150, 300, 450, 600] },
+            { id: 'mc-5', title: 'Swoosh Bottom + Twirl Top', type: 'mixed', d: ['M 100 1080 Q 540 950 1080 350 L 1080 1080 Z'], fills: [C.cyan], cx: 0, cy: 0, color: C.dark, stroke: 6, radii: [150, 300, 450, 600] },
+            { id: 'mc-6', title: 'Overlay Completo H', type: 'mixed', d: ['M 0 1080 L 0 950 Q 540 1050 1080 950 L 1080 1080 Z', 'M 0 0 L 0 130 Q 540 30 1080 130 L 1080 0 Z'], fills: [C.dark, C.dark], cx: 540, cy: 540, color: C.cyan, stroke: 2, radii: [200, 300, 400, 500] }
+        ];
+
+        // Lista de frases para o Copywriting
+        const frasesData = [
+            { cat: "Institucional", text: "Desde 2006, a Hidrogest se dedica à gestão e preservação dos recursos hídricos, atendendo a um mercado cada vez mais exigente." },
+            { cat: "Institucional", text: "Somos um time sempre em busca de excelência! Gestão que faz a diferença. 💧" },
+            { cat: "Institucional", text: "Produzimos dados com qualidade e excelência, no menor prazo possível, superando as expectativas de nossos clientes e da sociedade." },
+            { cat: "Serviços", text: "Oferecemos serviços especializados para garantir a eficiência, segurança e sustentabilidade da água." },
+            { cat: "Serviços", text: "Com tecnologia, expertise e compromisso, trabalhamos para atender as necessidades do mercado e contribuir para um futuro mais sustentável." },
+            { cat: "Engajamento", text: "Você já ouviu falar em usinas reversíveis? Arraste para o lado e descubra!" },
+            { cat: "Engajamento", text: "O que é e para que serve o turbidímetro?" },
+            { cat: "Tecnologia", text: "Tecnologia que cuida do rio 24h por dia." },
+            { cat: "Impacto", text: "Gerar + impacto com - desperdício. Essa é a nossa missão." },
+            { cat: "Sustentabilidade", text: "Monitorar para preservar. Segurança na prestação de serviços." }
+        ];
+
+        const App = () => {
+
+            // Função robusta para download de SVG para PNG
+            const downloadPNG = (svgId, filename) => {
+                const svgElement = document.getElementById(svgId);
+                const svgData = new XMLSerializer().serializeToString(svgElement);
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const pngFile = canvas.toDataURL('image/png');
+                    const downloadLink = document.createElement('a');
+                    downloadLink.download = `${filename}.png`;
+                    downloadLink.href = pngFile;
+                    downloadLink.click();
+                };
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            };
+
+            // Função para copiar texto para a área de transferência
+            const copyToClipboard = (text) => {
+                navigator.clipboard.writeText(text);
+                alert("Frase copiada com sucesso!");
+            };
+
+            // Renderiza os círculos (twirls)
+            const renderRipples = (cx, cy, radii, color, stroke) => {
+                return radii.map((r, i) => {
+                    const c = Array.isArray(color) ? color[i % color.length] : color;
+                    const s = Array.isArray(stroke) ? stroke[i % stroke.length] : stroke;
+                    return <circle key={i} cx={cx} cy={cy} r={r} fill="none" stroke={c} strokeWidth={s} />;
+                });
+            };
+
+            // Renderiza o componente SVG com base no tipo
+            const renderSVGContent = (data) => {
+                if (data.type === 'ripple') {
+                    return renderRipples(data.cx, data.cy, data.radii, data.color, data.stroke);
+                }
+                if (data.type === 'swoosh') {
+                    return data.d.map((path, i) => <path key={i} d={path} fill={data.fills[i]} />);
+                }
+                if (data.type === 'mixed') {
+                    return (
+                        <g>
+                            {data.d.map((path, i) => <path key={i} d={path} fill={data.fills[i]} />)}
+                            {renderRipples(data.cx, data.cy, data.radii, data.color, data.stroke)}
+                        </g>
+                    );
+                }
+                if (data.type === 'ripple-double') {
+                    return (
+                        <g>
+                            {renderRipples(data.cx1, data.cy1, data.radii, data.color1, data.stroke)}
+                            {renderRipples(data.cx2, data.cy2, data.radii, data.color2, data.stroke)}
+                        </g>
+                    );
+                }
+            };
+
+            return (
+                <div className="max-w-7xl mx-auto p-4 sm:p-8">
+                    {/* Cabeçalho */}
+                    <header className="mb-12 text-center pt-8">
+                        <div className="flex justify-center items-center gap-4 mb-4">
+                            <div className="w-16 h-16 bg-hidro-cyan rounded-full flex justify-center items-center text-gray-900 font-heading font-black text-3xl shadow-lg shadow-cyan-500/20">
+                                H
+                            </div>
+                            <h1 className="text-5xl font-logo font-bold text-white tracking-tight">
+                                Hidrogest
+                            </h1>
+                        </div>
+                        <p className="text-gray-400 text-lg">Central da Marca: Assets, Tipografia e Copywriting</p>
+                    </header>
+
+                    {/* Alertas e Downloads de Tipografia */}
+                    <div className="bg-gray-800 border border-gray-700 p-8 rounded-2xl mb-12 shadow-xl">
+                        <div className="flex flex-col md:flex-row gap-8 items-center">
+                            <div className="flex-1">
+                                <h3 className="text-2xl font-heading font-black text-white mb-4 flex items-center gap-2">
+                                    <svg className="w-6 h-6 text-hidro-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                                    Downloads & Tipografia Oficial
+                                </h3>
+                                <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+                                    Para criar designs consistentes no Photoshop ou Canva, instale as fontes oficiais em sua máquina. A fonte do logotipo é a <strong className="text-white">Jazmin Bold</strong>. Para os títulos, use <strong className="text-white">Montserrat</strong> e para o corpo de texto, use <strong className="text-white">Open Sans</strong>.
+                                </p>
+                                
+                                <div className="flex flex-wrap gap-4">
+                                    {/* Link da Jazmin */}
+                                    <a href="https://drive.google.com/file/d/1qI-4n06zownEQuj5JESDrsMGRCGFy8GP/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="bg-hidro-cyan hover:bg-[#3ea6d6] text-gray-900 font-bold py-3 px-6 rounded-lg shadow-lg transition-colors flex items-center gap-2">
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                        Baixar Jazmin (Logo)
+                                    </a>
+                                    {/* Link das outras fontes */}
+                                    <a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener noreferrer" className="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors flex items-center gap-2">
+                                        Baixar Montserrat
+                                    </a>
+                                    <a href="https://fonts.google.com/specimen/Open+Sans" target="_blank" rel="noopener noreferrer" className="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors flex items-center gap-2">
+                                        Baixar Open Sans
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            {/* Preview Visual */}
+                            <div className="bg-gray-900 p-6 rounded-xl border border-gray-700 min-w-[280px] text-center shadow-inner">
+                                <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">Preview das Fontes</p>
+                                <p className="font-logo font-bold text-4xl text-white mb-2 tracking-tight">Jazmin Bold</p>
+                                <p className="font-heading font-black text-xl text-hidro-cyan uppercase mb-1">Montserrat Black</p>
+                                <p className="font-sans text-sm text-gray-400">Open Sans Regular</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* COPYWRITING (Frases Prontas) */}
+                    <div className="mb-16">
+                        <div className="mb-8 border-b border-gray-800 pb-4">
+                            <h2 className="text-3xl font-heading font-black text-white mb-2 flex items-center gap-3">
+                                <svg className="w-8 h-8 text-hidro-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                                Copywriting: Frases Rápidas
+                            </h2>
+                            <p className="text-gray-400">
+                                Sugestões de textos já formatados na voz da marca para usar em legendas ou diretamente nas artes. Clique para copiar.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {frasesData.map((item, idx) => (
+                                <div key={idx} className="bg-gray-800 p-5 rounded-xl border border-gray-700 hover:border-hidro-cyan/50 transition-colors flex flex-col justify-between group">
+                                    <div>
+                                        <span className="inline-block bg-gray-900 text-hidro-cyan text-xs font-bold px-2 py-1 rounded mb-3">
+                                            {item.cat}
+                                        </span>
+                                        <p className="text-gray-200 text-sm leading-relaxed font-sans mb-4">{item.text}</p>
+                                    </div>
+                                    <button 
+                                        onClick={() => copyToClipboard(item.text)}
+                                        className="text-xs font-bold text-gray-400 hover:text-white flex items-center gap-1 self-start group-hover:bg-gray-700 p-2 rounded transition-all"
+                                    >
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                                        Copiar Texto
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* GALERIA DE ASSETS (60 Elementos) */}
+                    <div className="mb-12">
+                        <div className="mb-8 border-b border-gray-800 pb-4">
+                            <h2 className="text-3xl font-heading font-black text-white mb-2 flex items-center gap-3">
+                                <svg className="w-8 h-8 text-hidro-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                Mega Galeria de Assets (60 Elementos)
+                            </h2>
+                            <p className="text-gray-400">
+                                Baixe as formas individualmente. Todas as imagens são exportadas em formato PNG de alta resolução (1080x1080px) com o fundo totalmente transparente, perfeitas para o Photoshop.
+                            </p>
+                        </div>
+
+                        {/* Grid de 60 elementos */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            {assetData.map((asset) => (
+                                <div key={asset.id} className="bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 flex flex-col hover:border-gray-500 transition-colors">
+                                    
+                                    {/* Preview do SVG com fundo quadriculado para ver transparência */}
+                                    <div className="aspect-square relative checkerboard-bg p-2 flex items-center justify-center border-b border-gray-700">
+                                        <svg 
+                                            id={asset.id} 
+                                            viewBox="0 0 1080 1080" 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            className="w-full h-full shadow-md rounded bg-transparent"
+                                        >
+                                            {renderSVGContent(asset)}
+                                        </svg>
+                                    </div>
+                                    
+                                    {/* Informações e Botão */}
+                                    <div className="p-4 flex flex-col flex-1 justify-between gap-4">
+                                        <h3 className="text-sm font-bold text-white leading-tight">{asset.title}</h3>
+                                        
+                                        <button 
+                                            onClick={() => downloadPNG(asset.id, `hidrogest_asset_${asset.id}`)}
+                                            className="w-full bg-gray-700 hover:bg-hidro-cyan hover:text-gray-900 text-white font-bold py-2 px-4 rounded transition-colors flex items-center justify-center gap-2 text-xs"
+                                        >
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                            Baixar PNG
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Rodapé */}
+                    <footer className="text-center text-gray-500 py-8 border-t border-gray-800 text-sm">
+                        Sistema gerador de assets gráficos e biblioteca de marca da Hidrogest. Desenvolvido para facilitar a criação visual.
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
